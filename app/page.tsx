@@ -2,6 +2,22 @@
 
 import { AnimatedBackground } from "./components/AnimatedBackground";
 import { Navbar } from "./components/Navbar";
+import { TiltCard3D } from "./components/TiltCard3D";
+import dynamic from "next/dynamic";
+
+const HeroScene3D = dynamic(
+  () => import("./components/HeroScene3D").then((mod) => mod.HeroScene3D),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex h-[310px] w-full items-center justify-center rounded-[2rem] border border-zinc-900/10 bg-[#fffaf2]/55 backdrop-blur-sm sm:h-[370px] lg:h-[400px]">
+        <span className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500">
+          Loading 3D scene...
+        </span>
+      </div>
+    ),
+  }
+);
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -121,7 +137,7 @@ export default function Home() {
                 <ArrowUpRight className="ml-2 size-4" />
               </a>
               <a
-                href="mailto:hello@example.com"
+                href="mailto:faisal.ansari.1824@gmail.com"
                 className="inline-flex h-12 items-center justify-center rounded-full border border-zinc-900/15 bg-white/50 px-5 text-sm font-medium text-zinc-900 transition-colors hover:bg-white sm:h-11"
               >
                 Email me
@@ -137,21 +153,26 @@ export default function Home() {
             </div>
           </motion.div>
 
-          <motion.aside
+          <motion.div
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.12 }}
-            className="rounded-[1.5rem] border border-zinc-900/10 bg-[#fffaf2]/78 p-4 shadow-sm backdrop-blur sm:rounded-[2rem] sm:p-6 lg:mt-16"
+            className="flex flex-col gap-5 lg:mt-4"
           >
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500">Current focus</p>
-            <div className="mt-5 space-y-4">
-              {notes.map((note) => (
-                <p key={note} className="rounded-2xl bg-white/70 p-3.5 text-sm leading-6 text-zinc-700 sm:p-4 sm:leading-7">
-                  {note}
-                </p>
-              ))}
-            </div>
-          </motion.aside>
+            <HeroScene3D />
+            <TiltCard3D maxTilt={5}>
+              <aside className="rounded-[1.5rem] border border-zinc-900/10 bg-[#fffaf2]/78 p-4 shadow-sm backdrop-blur sm:rounded-[2rem] sm:p-6">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500">Current focus</p>
+                <div className="mt-4 space-y-3">
+                  {notes.map((note) => (
+                    <p key={note} className="rounded-2xl bg-white/70 p-3 text-sm leading-6 text-zinc-700 sm:p-3.5">
+                      {note}
+                    </p>
+                  ))}
+                </div>
+              </aside>
+            </TiltCard3D>
+          </motion.div>
         </section>
 
         <section id="projects" className="scroll-mt-32 border-t border-zinc-900/10 py-14 sm:scroll-mt-28 sm:py-20">
@@ -164,38 +185,43 @@ export default function Home() {
 
           <div className="grid gap-5 md:grid-cols-2">
             {projects.map((project, index) => (
-              <motion.article
+              <motion.div
                 key={project.id || project.title}
                 {...fadeIn}
                 transition={{ duration: 0.45, delay: index * 0.06 }}
-                className="group rounded-[1.4rem] border border-zinc-900/10 bg-[#fffaf2]/82 p-5 shadow-sm backdrop-blur transition-transform hover:-translate-y-1 sm:rounded-[1.75rem] sm:p-6"
               >
-                <div className="flex items-start justify-between gap-5">
-                  <div>
-                    <p className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-500">
-                      0{index + 1} / Project
+                <TiltCard3D maxTilt={7}>
+                  <article className="group h-full rounded-[1.4rem] border border-zinc-900/10 bg-[#fffaf2]/82 p-5 shadow-sm backdrop-blur sm:rounded-[1.75rem] sm:p-6">
+                    <div className="flex items-start justify-between gap-5" style={{ transform: "translateZ(20px)" }}>
+                      <div>
+                        <p className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-500">
+                          0{index + 1} / Project
+                        </p>
+                        <h3 className="mt-4 text-xl font-semibold text-zinc-950 sm:text-2xl">{project.title}</h3>
+                      </div>
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-full border border-zinc-900/10 bg-white/70 p-2 text-zinc-500 transition-colors hover:border-[#b65332]/40 hover:text-[#b65332]"
+                        aria-label={`Open ${project.title}`}
+                      >
+                        <ArrowUpRight className="size-5" />
+                      </a>
+                    </div>
+                    <p className="mt-5 text-sm leading-7 text-zinc-700 sm:min-h-28" style={{ transform: "translateZ(12px)" }}>
+                      {compactDescription(project.description)}
                     </p>
-                    <h3 className="mt-4 text-xl font-semibold text-zinc-950 sm:text-2xl">{project.title}</h3>
-                  </div>
-                  <a
-                    href={project.link}
-                    className="rounded-full border border-zinc-900/10 bg-white/70 p-2 text-zinc-500 transition-colors hover:border-[#b65332]/40 hover:text-[#b65332]"
-                    aria-label={`Open ${project.title}`}
-                  >
-                    <ArrowUpRight className="size-5" />
-                  </a>
-                </div>
-                <p className="mt-5 text-sm leading-7 text-zinc-700 sm:min-h-28">
-                  {compactDescription(project.description)}
-                </p>
-                <div className="mt-8 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span key={tag} className="rounded-full border border-zinc-900/10 bg-white/55 px-2.5 py-1 font-mono text-xs text-zinc-600">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </motion.article>
+                    <div className="mt-8 flex flex-wrap gap-2" style={{ transform: "translateZ(16px)" }}>
+                      {project.tags.map((tag) => (
+                        <span key={tag} className="rounded-full border border-zinc-900/10 bg-white/55 px-2.5 py-1 font-mono text-xs text-zinc-600">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </article>
+                </TiltCard3D>
+              </motion.div>
             ))}
           </div>
         </section>
@@ -208,21 +234,24 @@ export default function Home() {
 
           <div className="space-y-8">
             {experiences.map((exp, index) => (
-              <motion.article
+              <motion.div
                 key={exp.id || `${exp.company}-${index}`}
                 {...fadeIn}
                 transition={{ duration: 0.45, delay: index * 0.06 }}
-                className="grid gap-4 rounded-[1.4rem] border border-zinc-900/10 bg-white/45 p-5 sm:gap-5 sm:rounded-[1.5rem] sm:p-6 md:grid-cols-[220px_1fr]"
               >
-                <p className="font-mono text-sm text-zinc-500">
-                  {exp.startDate} - {exp.endDate || "Present"}
-                </p>
-                <div>
-                  <h3 className="text-xl font-semibold text-zinc-950">{exp.role}</h3>
-                  <p className="mt-1 text-[#227d89]">{exp.company}</p>
-                  <p className="mt-4 max-w-3xl text-sm leading-7 text-zinc-700">{exp.description}</p>
-                </div>
-              </motion.article>
+                <TiltCard3D maxTilt={4}>
+                  <article className="grid gap-4 rounded-[1.4rem] border border-zinc-900/10 bg-white/55 p-5 shadow-sm backdrop-blur sm:gap-5 sm:rounded-[1.5rem] sm:p-6 md:grid-cols-[220px_1fr]">
+                    <p className="font-mono text-sm text-zinc-500">
+                      {exp.startDate} - {exp.endDate || "Present"}
+                    </p>
+                    <div>
+                      <h3 className="text-xl font-semibold text-zinc-950">{exp.role}</h3>
+                      <p className="mt-1 text-[#227d89]">{exp.company}</p>
+                      <p className="mt-4 max-w-3xl text-sm leading-7 text-zinc-700">{exp.description}</p>
+                    </div>
+                  </article>
+                </TiltCard3D>
+              </motion.div>
             ))}
           </div>
         </section>
@@ -234,10 +263,12 @@ export default function Home() {
           </motion.div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {skills.map((skill) => (
-              <div key={skill.name} className="flex min-h-16 items-center gap-3 rounded-2xl border border-zinc-900/10 bg-white/55 p-4 shadow-sm sm:min-h-20">
-                <skill.icon className="size-5 text-[#227d89]" />
-                <span className="text-sm text-zinc-800">{skill.name}</span>
-              </div>
+              <TiltCard3D key={skill.name} maxTilt={11}>
+                <div className="flex min-h-16 items-center gap-3 rounded-2xl border border-zinc-900/10 bg-white/60 p-4 shadow-sm backdrop-blur sm:min-h-20">
+                  <skill.icon className="size-5 text-[#227d89]" />
+                  <span className="text-sm text-zinc-800">{skill.name}</span>
+                </div>
+              </TiltCard3D>
             ))}
           </div>
         </section>
@@ -252,44 +283,48 @@ export default function Home() {
                 and work where the interface has to serve actual users.
               </p>
               <div className="mt-8 flex gap-3">
-                <a className="rounded-full border border-zinc-900/10 bg-white/55 p-2 text-zinc-600 hover:text-zinc-950" href="#">
+                <a className="rounded-full border border-zinc-900/10 bg-white/55 p-2 text-zinc-600 transition-colors hover:text-zinc-950" href="https://github.com/faisgit" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                   <FaGithub className="size-5" />
                 </a>
-                <a className="rounded-full border border-zinc-900/10 bg-white/55 p-2 text-zinc-600 hover:text-zinc-950" href="#">
+                <a className="rounded-full border border-zinc-900/10 bg-white/55 p-2 text-zinc-600 transition-colors hover:text-zinc-950" href="https://linkedin.com/in/faisal-ansari-b69a21296" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                   <FaLinkedin className="size-5" />
                 </a>
-                <a className="rounded-full border border-zinc-900/10 bg-white/55 p-2 text-zinc-600 hover:text-zinc-950" href="mailto:hello@example.com">
+                <a className="rounded-full border border-zinc-900/10 bg-white/55 p-2 text-zinc-600 transition-colors hover:text-zinc-950" href="mailto:faisal.ansari.1824@gmail.com" aria-label="Email">
                   <Mail className="size-5" />
                 </a>
               </div>
             </motion.div>
 
-            <motion.form {...fadeIn} transition={{ duration: 0.45, delay: 0.08 }} onSubmit={handleSubmit} className="space-y-5 rounded-[1.4rem] border border-zinc-900/10 bg-[#fffaf2]/82 p-5 shadow-sm backdrop-blur sm:rounded-[1.75rem] sm:p-6">
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div className="space-y-2">
-                  <Label htmlFor="name" className="text-zinc-700">
-                    Name
-                  </Label>
-                  <Input id="name" required placeholder="Your name" className="h-11 rounded-xl border-zinc-900/10 bg-white/70" />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="email" className="text-zinc-700">
-                    Email
-                  </Label>
-                  <Input id="email" type="email" required placeholder="you@example.com" className="h-11 rounded-xl border-zinc-900/10 bg-white/70" />
-                </div>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="message" className="text-zinc-700">
-                  Message
-                </Label>
-                <Textarea id="message" required placeholder="Tell me what you are building..." className="min-h-36 rounded-xl border-zinc-900/10 bg-white/70" />
-              </div>
-              <Button type="submit" disabled={isSubmitting} className="h-11 w-full rounded-full bg-zinc-950 text-white hover:bg-zinc-800">
-                {isSubmitting ? "Sending..." : "Send message"}
-                {!isSubmitting && <Send className="ml-2 size-4" />}
-              </Button>
-            </motion.form>
+            <motion.div {...fadeIn} transition={{ duration: 0.45, delay: 0.08 }}>
+              <TiltCard3D maxTilt={4}>
+                <form onSubmit={handleSubmit} className="space-y-5 rounded-[1.4rem] border border-zinc-900/10 bg-[#fffaf2]/82 p-5 shadow-sm backdrop-blur sm:rounded-[1.75rem] sm:p-6">
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <div className="space-y-2">
+                      <Label htmlFor="name" className="text-zinc-700">
+                        Name
+                      </Label>
+                      <Input id="name" required placeholder="Your name" className="h-11 rounded-xl border-zinc-900/10 bg-white/70" />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="email" className="text-zinc-700">
+                        Email
+                      </Label>
+                      <Input id="email" type="email" required placeholder="you@example.com" className="h-11 rounded-xl border-zinc-900/10 bg-white/70" />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="message" className="text-zinc-700">
+                      Message
+                    </Label>
+                    <Textarea id="message" required placeholder="Tell me what you are building..." className="min-h-36 rounded-xl border-zinc-900/10 bg-white/70" />
+                  </div>
+                  <Button type="submit" disabled={isSubmitting} className="h-11 w-full rounded-full bg-zinc-950 text-white hover:bg-zinc-800">
+                    {isSubmitting ? "Sending..." : "Send message"}
+                    {!isSubmitting && <Send className="ml-2 size-4" />}
+                  </Button>
+                </form>
+              </TiltCard3D>
+            </motion.div>
           </div>
         </section>
       </main>
