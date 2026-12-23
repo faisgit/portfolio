@@ -14,7 +14,7 @@
     {
       "title": "Convertix",
       "description": "An offline Android file-conversion utility where files stay on the device instead of being uploaded.\nCurrent flows include PDF to JPG, image to JPG, and ZIP creation.\nThe product direction is privacy-first document tooling with simple local processing.",
-      "link": "https://github.com/faisgit/convertix",
+      "link": "https://play.google.com/store/apps/details?id=com.faisalapps.convertix",
       "tags": [
         "Flutter",
         "provider",
