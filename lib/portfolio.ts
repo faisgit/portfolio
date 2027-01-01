@@ -64,8 +64,8 @@ export const METRICS = [
     label: "Building in production at ASAP NEXT",
   },
   {
-    value: "Play Store",
-    label: "Live shipped app (Convertix)",
+    value: "3 Play Store",
+    label: "Published: Convertix, Print ASAP & Manager",
   },
   {
     value: "Flutter + Kotlin",
@@ -176,22 +176,43 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    id: "asap-next",
+    id: "print-asap",
     index: "04",
-    title: "ASAP NEXT Platform",
-    subtitle: "Production mobile ecosystem, admin panel & backend migration.",
-    category: "Production Engineering",
+    title: "Print ASAP Ecosystem",
+    subtitle: "End-to-end multi-app printing platform with 2 apps published on Google Play.",
+    category: "Production Ecosystem",
     year: "2025 — Present",
-    status: "Production",
+    status: "2 Apps on Google Play",
     summary:
-      "Led key engineering work migrating production Flutter apps off FlutterFlow & Firebase onto a scalable custom Flutter, Express.js, and MongoDB stack alongside internal admin tooling.",
+      "Built the entire Print ASAP ecosystem end-to-end—including two apps published on Google Play, an internal analytics app, and companion web platforms—migrating core flows from FlutterFlow & Firebase to a scalable Flutter, Express.js, and MongoDB stack.",
     highlights: [
-      "Migrated legacy FlutterFlow/Firebase flows to clean, testable Flutter code",
-      "Built REST API integrations, MongoDB data flows, and responsive admin dashboards",
-      "Adopted structured state management across Provider, BLoC, and Cubit",
+      "Print ASAP: Shops Near Me & printasap.in — discover nearby print shops, compare prices, place orders, and see estimated completion time (in minutes) for pickup",
+      "Print ASAP Manager — shop owners create products, manage pricing, and track incoming orders in real time",
+      "Admin app & station.printasap.in — ecosystem analytics dashboard alongside station web tooling",
     ],
-    tags: ["Flutter", "Express.js", "MongoDB", "BLoC / Cubit", "REST APIs", "Admin Panel"],
-    links: [],
+    tags: ["Flutter", "Express.js", "MongoDB", "BLoC / Cubit", "Provider", "Admin Analytics", "REST APIs"],
+    links: [
+      {
+        label: "Print ASAP: Shops Near Me",
+        href: "https://play.google.com/store/apps/details?id=com.mycompany.printasap&hl=en_IN",
+        kind: "play-store",
+      },
+      {
+        label: "Print ASAP Manager",
+        href: "https://play.google.com/store/apps/details?id=com.printasapmanager&hl=en_IN",
+        kind: "play-store",
+      },
+      {
+        label: "printasap.in",
+        href: "https://printasap.in",
+        kind: "live",
+      },
+      {
+        label: "station.printasap.in",
+        href: "https://station.printasap.in",
+        kind: "live",
+      },
+    ],
     featured: true,
   },
 ];
@@ -205,11 +226,11 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: "Feb 2025 — Present",
     current: true,
     summary:
-      "Developing and maintaining cross-platform production Flutter apps and the web/admin systems supporting them.",
+      "Architected and built the entire Print ASAP multi-app ecosystem—customer ordering, shop-owner management, internal analytics, and web platforms.",
     highlights: [
-      "Contributed to migrating the platform from FlutterFlow and Firebase to a scalable Flutter, Express.js, and MongoDB architecture.",
-      "Built responsive mobile screens and internal Admin Panel features connected to custom REST APIs.",
-      "Implemented maintainable state management patterns using Provider, BLoC, and Cubit across core user flows.",
+      "Built and published both Print ASAP: Shops Near Me and Print ASAP Manager on Google Play, alongside the Admin analytics app, printasap.in, and station.printasap.in.",
+      "Migrated the platform from FlutterFlow and Firebase to a scalable Flutter, Express.js, and MongoDB architecture.",
+      "Implemented maintainable state management patterns using Provider, BLoC, and Cubit with REST API integrations across core order flows.",
     ],
     stack: ["Flutter", "Dart", "Express.js", "MongoDB", "BLoC / Cubit", "Provider", "Firebase", "REST APIs"],
   },

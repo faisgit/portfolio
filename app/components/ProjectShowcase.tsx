@@ -2,7 +2,7 @@
 
 import { PROJECTS, type ProjectItem } from "@/lib/portfolio";
 import { motion } from "framer-motion";
-import { ArrowUpRight, CheckCircle2, Smartphone } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Globe, Smartphone } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 
 function ProjectCard({
@@ -85,8 +85,8 @@ function ProjectCard({
 
         {project.links.length > 0 && (
           <div className="flex flex-wrap items-center gap-2.5 pt-1">
-            {project.links.map((link) => {
-              const isPrimary = link.kind === "play-store";
+            {project.links.map((link, linkIdx) => {
+              const isPrimary = link.kind === "play-store" && linkIdx === 0;
               return (
                 <a
                   key={link.href}
@@ -103,6 +103,7 @@ function ProjectCard({
                   {link.kind === "play-store" && (
                     <Smartphone className="size-3.5" />
                   )}
+                  {link.kind === "live" && <Globe className="size-3.5" />}
                   {link.label}
                   <ArrowUpRight className="size-3.5" />
                 </a>
