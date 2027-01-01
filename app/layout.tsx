@@ -15,8 +15,15 @@ const monoFont = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Faisal Ansari | Portfolio",
-  description: "Personal portfolio website of Faisal Ansari, showcasing projects, experience, and skills.",
+  title: "Faisal Ansari — Mobile & Full-Stack Developer",
+  description:
+    "Portfolio of Faisal Ansari, a Mobile & Full-Stack Developer building cross-platform Flutter, React Native, Kotlin, Next.js, and Express.js products.",
+  openGraph: {
+    title: "Faisal Ansari — Mobile & Full-Stack Developer",
+    description:
+      "Cross-platform mobile apps, native Android integrations, and full-stack web systems.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -27,9 +34,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sansFont.variable} ${monoFont.variable} h-full antialiased dark`}
+      className={`${sansFont.variable} ${monoFont.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col bg-[#08090a] text-zinc-100">
+        {children}
+      </body>
     </html>
   );
 }
