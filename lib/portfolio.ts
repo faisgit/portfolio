@@ -1,5 +1,3 @@
-export type MockupKind = "convertix" | "scroll-auto" | "tody" | "asap-next";
-
 export interface ProjectLink {
   label: string;
   href: string;
@@ -19,9 +17,7 @@ export interface ProjectItem {
   tags: string[];
   links: ProjectLink[];
   featured?: boolean;
-  /** Optional interactive mockup component for flagship projects */
-  mockup?: MockupKind;
-  /** Optional screenshot path inside /public (e.g. "/projects/my-app.png") */
+  /** Optional real screenshot path inside /public (e.g. "/projects/my-app.png") */
   image?: string;
 }
 
@@ -83,8 +79,7 @@ export const METRICS = [
 
 /*
  * Add future projects by pasting a new object at the end of PROJECTS below.
- * Any project without a `mockup` automatically renders in the "More Projects" grid.
- * Optional: drop a screenshot in `public/projects/` and set `image: "/projects/your-file.png"`.
+ * Optional: drop a real screenshot in `public/projects/` and set `image: "/projects/your-file.png"`.
  *
  * Example:
  * {
@@ -131,7 +126,6 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     featured: true,
-    mockup: "convertix",
   },
   {
     id: "scroll-auto",
@@ -156,7 +150,6 @@ export const PROJECTS: ProjectItem[] = [
         kind: "github",
       },
     ],
-    mockup: "scroll-auto",
   },
   {
     id: "tody",
@@ -181,7 +174,6 @@ export const PROJECTS: ProjectItem[] = [
         kind: "github",
       },
     ],
-    mockup: "tody",
   },
   {
     id: "asap-next",
@@ -201,7 +193,6 @@ export const PROJECTS: ProjectItem[] = [
     tags: ["Flutter", "Express.js", "MongoDB", "BLoC / Cubit", "REST APIs", "Admin Panel"],
     links: [],
     featured: true,
-    mockup: "asap-next",
   },
 ];
 

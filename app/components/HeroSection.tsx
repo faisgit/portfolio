@@ -1,24 +1,21 @@
 "use client";
 
 import { METRICS, PROFILE } from "@/lib/portfolio";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowDownRight, Check, Copy, MapPin } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowDownRight, ArrowUpRight, Check, Copy, MapPin } from "lucide-react";
 import { useState } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
-import { ConvertixMockup } from "./mockups/ConvertixMockup";
-import { ScrollAutoMockup } from "./mockups/ScrollAutoMockup";
-import { TodyMockup } from "./mockups/TodyMockup";
 
-type PreviewId = "convertix" | "scroll-auto" | "tody";
-
-const PREVIEW_TABS: { id: PreviewId; label: string; tag: string }[] = [
-  { id: "convertix", label: "Convertix", tag: "Play Store" },
-  { id: "scroll-auto", label: "Scroll Auto", tag: "Kotlin" },
-  { id: "tody", label: "Tody.app", tag: "Appwrite" },
+const SNAPSHOT_ROWS = [
+  { key: "Current Role", value: "Mobile App Developer" },
+  { key: "Company", value: PROFILE.company },
+  { key: "Mobile Focus", value: "Flutter · React Native · Kotlin" },
+  { key: "Full-Stack", value: "Next.js · Express.js · MongoDB" },
+  { key: "CI / Delivery", value: "GitHub Actions · Fastlane" },
+  { key: "Location", value: PROFILE.location },
 ];
 
 export function HeroSection() {
-  const [preview, setPreview] = useState<PreviewId>("convertix");
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -34,9 +31,9 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative mx-auto max-w-6xl px-5 pb-16 pt-28 sm:px-6 sm:pb-24 sm:pt-32 lg:px-8"
+      className="relative mx-auto max-w-6xl px-5 pb-16 pt-28 sm:px-6 sm:pb-24 sm:pt-36 lg:px-8"
     >
-      <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
+      <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12">
         {/* Left copy */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -125,65 +122,58 @@ export function HeroSection() {
           </div>
         </motion.div>
 
-        {/* Right interactive preview deck */}
-        <motion.div
+        {/* Right factual profile snapshot card */}
+        <motion.aside
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.1, ease: "easeOut" }}
-          className="relative flex flex-col items-center"
+          className="surface-card relative overflow-hidden rounded-3xl p-6"
         >
-          {/* Ambient glow behind device */}
-          <div className="pointer-events-none absolute -inset-4 rounded-full bg-[radial-gradient(circle_at_50%_45%,rgba(16,185,129,0.14),rgba(6,182,212,0.06)_45%,transparent_72%)] blur-2xl" />
+          <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/45 to-transparent" />
 
-          {/* Preview switcher pills */}
-          <div className="relative z-10 mb-4 flex items-center gap-1 rounded-full border border-white/[0.1] bg-[#0e1014]/90 p-1 backdrop-blur">
-            {PREVIEW_TABS.map((tab) => {
-              const active = preview === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setPreview(tab.id)}
-                  className={`relative rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
-                    active ? "text-zinc-950" : "text-zinc-400 hover:text-zinc-200"
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="hero-preview-pill"
-                      className="absolute inset-0 rounded-full bg-zinc-100"
-                      transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                    />
-                  )}
-                  <span className="relative z-10 flex items-center gap-1.5">
-                    {tab.label}
-                  </span>
-                </button>
-              );
-            })}
+          <div className="flex items-center justify-between border-b border-white/[0.07] pb-4">
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
+              Profile Snapshot
+            </span>
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-emerald-300">
+              <span className="size-1.5 rounded-full bg-emerald-400" />
+              {PROFILE.availability}
+            </span>
           </div>
 
-          <div className="relative z-10 w-full min-h-[372px] flex items-start justify-center">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={preview}
-                initial={{ opacity: 0, y: 10, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -10, scale: 0.98 }}
-                transition={{ duration: 0.22 }}
-                className="w-full"
+          <dl className="divide-y divide-white/[0.06]">
+            {SNAPSHOT_ROWS.map((row) => (
+              <div
+                key={row.key}
+                className="flex items-baseline justify-between gap-4 py-3.5 text-sm"
               >
-                {preview === "convertix" && <ConvertixMockup compact />}
-                {preview === "scroll-auto" && <ScrollAutoMockup compact />}
-                {preview === "tody" && <TodyMockup compact />}
-              </motion.div>
-            </AnimatePresence>
-          </div>
+                <dt className="shrink-0 font-mono text-[11px] text-zinc-500">
+                  {row.key}
+                </dt>
+                <dd className="text-right text-[13px] font-medium text-zinc-200">
+                  {row.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
 
-          <p className="relative z-10 mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">
-            Interactive app preview — click inside
-          </p>
-        </motion.div>
+          <a
+            href={PROFILE.socials.playStore}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 flex items-center justify-between rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.06] px-4 py-3 text-xs transition-colors hover:border-emerald-400/40 hover:bg-emerald-500/[0.11]"
+          >
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-emerald-400">
+                Latest Shipped App
+              </p>
+              <p className="mt-0.5 font-medium text-zinc-100">
+                Convertix on Google Play
+              </p>
+            </div>
+            <ArrowUpRight className="size-4 text-emerald-300" />
+          </a>
+        </motion.aside>
       </div>
 
       {/* Hairline metric strip */}
